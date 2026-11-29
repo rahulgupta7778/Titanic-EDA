@@ -25,6 +25,8 @@ Titanic-EDA/
 │
 ├── titanic-dataset-eda.ipynb
 ├── Titanic-Dataset.csv
+├── requirements.txt
+├── .gitignore
 └── Readme.md
 ```
 
