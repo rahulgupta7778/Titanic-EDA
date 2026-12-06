@@ -94,11 +94,6 @@ if page == "Overview":
     col2.metric("Test Accuracy", "81.56%")
     col3.metric("Best CV Score", "83.15%")
 
-    st.info(
-        "The application uses a previously trained and tuned "
-        "model. Predictions are generated without retraining."
-    )
-
 if page == "Survival Prediction" :
     st.title('Titanic Survival Predictor')
     st.write("Explore the titanic passenger survival prediction using our trained Machine Learning Model")
