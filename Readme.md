@@ -1,101 +1,229 @@
-# Titanic Dataset – Exploratory Data Analysis (EDA)
+# Titanic Survival Prediction
+
+An end-to-end Machine Learning project that explores the Titanic passenger dataset, performs exploratory data analysis, compares multiple classification algorithms, and develops a survival prediction application using Streamlit.
+
+The project uses a tuned Gradient Boosting Classifier to predict whether a passenger would have survived the Titanic disaster based on passenger information.
 
 ## Project Overview
 
-This project focuses on performing Exploratory Data Analysis (EDA) on the Titanic passenger dataset to understand the factors associated with passenger survival.
+The primary objective of this project is to analyze the factors that influenced passenger survival and build a Machine Learning model capable of predicting survival outcomes.
 
-The analysis explores passenger demographics, ticket information, family relationships, passenger classes, and survival patterns using Python's data analysis and visualization libraries.
+The project covers the complete Machine Learning workflow:
 
-The primary objective is to extract meaningful insights from the dataset and understand how different features relate to survival.
-
-## Objectives
-
-- Understand the structure and characteristics of the dataset.
-- Identify and handle missing values.
-- Explore numerical and categorical variables.
-- Analyze relationships between different features.
-- Investigate survival patterns across passenger groups.
-- Identify outliers and unusual observations.
-- Perform feature engineering to prepare for future machine learning tasks.
-
-## Project Structure
-
-```text
-Titanic-EDA/
-│
-├── titanic-dataset-eda.ipynb
-├── Titanic-Dataset.csv
-├── requirements.txt
-├── .gitignore
-└── Readme.md
-```
+- Exploratory Data Analysis (EDA)
+- Data Cleaning and Preprocessing
+- Feature Engineering
+- Model Training and Comparison
+- Hyperparameter Tuning
+- Model Evaluation
+- Model Saving and Deployment through Streamlit
 
 ## Technologies Used
 
 - **Python** – Programming language
 - **Pandas** – Data manipulation and analysis
-- **NumPy** – Numerical operations
-- **Matplotlib** – Data visualization
-- **Seaborn** – Statistical visualization
-- **Jupyter Notebook** – Interactive analysis
+- **NumPy** – Numerical computations
+- **Matplotlib & Seaborn** – Data visualization
+- **Scikit-learn** – Machine Learning algorithms and evaluation
+- **Joblib** – Saving and loading the trained model
+- **Streamlit** – Interactive web application
+- **Plotly** – Interactive visualizations
+- **Jupyter Notebook** – EDA and model development
 
-## Analysis Performed
+## Project Structure
 
-The notebook covers the following areas:
+```text
+Titanic Dataset EDA/
+│
+├── Datasets/
+│   ├── original_dataset.csv
+│   ├── titanic_cleaned_data.csv
+│   ├── X_test.csv
+│   └── X_train.csv
+│
+├── app.py
+├── titanic_model.pkl
+├── titanic-dataset-eda.ipynb
+├── requirements.txt
+├── README.md
+├── .gitignore
+│
+└── .venv/                 # Local virtual environment (not uploaded)
+```
 
-1. Data loading and initial inspection
-2. Dataset structure and statistical summaries
-3. Missing value analysis
-4. Duplicate value detection
-5. Univariate analysis
-6. Categorical feature analysis
-7. Bivariate analysis
-8. Multivariate analysis
-9. Correlation analysis
-10. Feature engineering
-11. Outlier detection
-12. Survival analysis
-13. Final observations and conclusions
+## Dataset Description
 
-## Key Findings
+The project uses the Titanic dataset containing passenger information such as age, gender, passenger class, fare, family relationships, and survival status.
 
-Some important observations from the analysis include:
+Four dataset files are included:
 
-- **Gender:** Female passengers had a considerably higher survival rate than male passengers.
-- **Passenger Class:** First-class passengers had a higher survival rate than passengers in second and third class.
-- **Age:** Age distributions differed between survivors and non-survivors, although the relationship requires further group-wise analysis.
-- **Fare:** Passengers who paid higher fares generally showed better survival outcomes, although fare and passenger class are closely related.
-- **Embarkation:** Passengers who embarked at Cherbourg had a higher observed survival rate than those embarking at Southampton or Queenstown.
-- **Family Size:** Family-related features revealed patterns worth investigating further.
-- **Outliers:** Features such as Fare, Age, SibSp, and Parch contain unusual observations that require careful investigation rather than automatic removal.
+| File | Description |
+|---|---|
+| `original_dataset.csv` | Original Titanic dataset |
+| `titanic_cleaned_data.csv` | Cleaned and preprocessed dataset |
+| `X_train.csv` | Features used for model training |
+| `X_test.csv` | Features used for model testing |
 
-## Feature Engineering
+## Exploratory Data Analysis
 
-The analysis also explores creating additional features, including:
+Exploratory Data Analysis was performed to understand passenger characteristics and identify patterns associated with survival.
 
-- **FamilySize:** Total number of family members travelling with a passenger, including the passenger.
-- **IsAlone:** Indicates whether a passenger had any listed siblings, spouses, parents, or children aboard.
+Some of the important aspects explored include:
 
-These features may provide additional information for future predictive modelling.
+- Survival distribution
+- Survival based on gender
+- Survival based on passenger class
+- Age and fare distributions
+- Embarkation port analysis
+- Family size and survival patterns
+- Relationships between numerical and categorical features
 
-## Future Scope
+## Data Preprocessing and Feature Engineering
 
-This project currently focuses on Exploratory Data Analysis.
+The following preprocessing operations were performed:
 
-The next stage will involve:
+- Handling missing values
+- Removing unnecessary columns
+- Encoding categorical variables
+- Creating `FamilySize` using `SibSp` and `Parch`
+- Creating `IsAlone` to identify passengers travelling alone
+- Creating `Is_male` to represent passenger gender numerically
+- Applying one-hot encoding to the `Embarked` column
+- Splitting the dataset into training and testing sets using an 80:20 ratio
 
-- Categorical encoding
-- Feature selection
-- Model training
-- Model evaluation
-- Titanic survival prediction using Machine Learning algorithms
+## Machine Learning Models
 
-## Dataset
+Seven classification algorithms were evaluated:
 
-The dataset used in this project is the Titanic passenger dataset, commonly used for learning data analysis and machine learning.
+1. Logistic Regression
+2. Decision Tree
+3. Random Forest
+4. Support Vector Machine (SVM)
+5. K-Nearest Neighbors (KNN)
+6. Naive Bayes
+7. Gradient Boosting
 
-It contains passenger information such as age, gender, passenger class, fare, family relationships, embarkation port, and survival status.
+After comparing model performance and performing hyperparameter tuning, Gradient Boosting was selected as the final model.
+
+### Final Model: Gradient Boosting Classifier
+
+The selected model was tuned using GridSearchCV.
+
+**Best Hyperparameters:**
+
+| Parameter | Value |
+|---|---:|
+| Learning Rate | 0.05 |
+| Maximum Depth | 4 |
+| Minimum Samples Leaf | 2 |
+| Minimum Samples Split | 2 |
+| Number of Estimators | 200 |
+| Random State | 42 |
+
+## Model Performance
+
+The final tuned Gradient Boosting model achieved the following results:
+
+| Metric | Score |
+|---|---:|
+| Best Cross-Validation Accuracy | 83.15% |
+| Test Accuracy | 81.56% |
+| Survival Precision | 82% |
+| Survival Recall | 67% |
+| Survival F1-Score | 74% |
+
+**Confusion Matrix:**
+
+| | Predicted Not Survived | Predicted Survived |
+|---|---:|---:|
+| Actual Not Survived | 100 | 10 |
+| Actual Survived | 23 | 46 |
+
+## Streamlit Application
+
+The trained model is integrated into an interactive Streamlit application.
+
+The application provides the following sections:
+
+### 1. Overview
+Provides a summary of the Titanic dataset and project highlights.
+
+### 2. Survival Prediction
+Allows users to enter passenger details and receive a predicted survival outcome.
+
+### 3. Model Analytics
+Displays model performance metrics, confusion matrix, feature importance, and model configuration.
+
+### 4. Dataset Explorer
+Allows users to explore the original, cleaned, training, and testing datasets.
+
+### 5. Downloads
+Provides downloadable CSV files for all four datasets.
+
+## How to Run the Project Locally
+
+### Step 1: Clone the Repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd "Titanic Dataset EDA"
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Run the Streamlit Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will open in your default browser.
+
+## Jupyter Notebook
+
+The `titanic-dataset-eda.ipynb` notebook contains the complete data analysis and Machine Learning development workflow, including:
+
+- Data exploration and visualization
+- Data cleaning and preprocessing
+- Feature engineering
+- Model comparison
+- Hyperparameter tuning
+- Final model evaluation
+
+## Future Improvements
+
+- Experiment with additional feature engineering techniques.
+- Improve the recall of the survival class.
+- Explore additional ensemble learning algorithms.
+- Enhance prediction reliability through further evaluation.
 
 ## Author
 
 **Rahul Gupta**
+
+---
+
+*This project was developed for learning and demonstrating practical applications of Data Analysis and Machine Learning.*
