@@ -6,7 +6,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import os
 
-model = joblib.load(r"C:\Users\hp\Desktop\PYTHON PROJECTS\Titanic Dataset EDA\titanic_model.pkl")
+model = joblib.load("titanic_model.pkl")
 st.set_page_config(page_title="Titanic Survival Predictor", layout='wide')
 
 st.sidebar.title("Titanic ML")
