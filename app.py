@@ -6,6 +6,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "Datasets")
+
 model = joblib.load("titanic_model.pkl")
 st.set_page_config(page_title="Titanic Survival Predictor", layout='wide')
 
@@ -325,10 +328,10 @@ elif page == "Dataset Explorer":
 
     # Available datasets
     dataset_options = {
-        "Original Dataset": "Datasets\original_dataset.csv",
-        "Cleaned Dataset": "Datasets\titanic_cleaned_data.csv",
-        "Training Dataset": "Datasets\X_train.csv",
-        "Testing Dataset": "Datasets\X_test.csv"
+        "Original Dataset": "original_dataset.csv",
+        "Cleaned Dataset": "titanic_cleaned_data.csv",
+        "Training Dataset": "X_train.csv",
+        "Testing Dataset": "X_test.csv"
     }
 
     # Dataset selection
@@ -444,10 +447,10 @@ elif page == "Downloads":
     DATA_DIR = "datasets"
 
     download_files = {
-        "Original Dataset": "Datasets\original_dataset.csv",
-        "Cleaned Dataset": "Datasets\titanic_cleaned_data.csv",
-        "Training Dataset (X_train)": "Datasets\X_train.csv",
-        "Testing Dataset (X_test)": "Datasets\X_test.csv"
+        "Original Dataset": "original_dataset.csv",
+        "Cleaned Dataset": "titanic_cleaned_data.csv",
+        "Training Dataset (X_train)": "X_train.csv",
+        "Testing Dataset (X_test)": "X_test.csv"
     }
 
     for title, filename in download_files.items():
