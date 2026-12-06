@@ -323,9 +323,6 @@ elif page == "Dataset Explorer":
 
     st.divider()
 
-    # Dataset directory
-    DATA_DIR = "datasets"
-
     # Available datasets
     dataset_options = {
         "Original Dataset": "original_dataset.csv",
@@ -444,7 +441,6 @@ elif page == "Downloads":
 
     st.divider()
 
-    DATA_DIR = "datasets"
 
     download_files = {
         "Original Dataset": "original_dataset.csv",
