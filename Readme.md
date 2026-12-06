@@ -22,7 +22,7 @@ The project covers the complete Machine Learning workflow:
 
 **Try the Titanic Survival Prediction Application:**
 
-[Launch Streamlit App](https://titanic-survival-prediction-after-eda.streamlit.app)
+[Launch Streamlit App](https://titanic-eda-survival.streamlit.app)
 
 Explore passenger survival predictions, model analytics, dataset visualizations, and downloadable datasets through the interactive application.
 
