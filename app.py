@@ -110,7 +110,7 @@ if page == "Survival Prediction" :
         with col2:
             parch = st.number_input("Parents / Children Aboard", min_value=0, max_value=10, value=0)
             fare = st.number_input("Ticket Fare", min_value=0.0, value=30.0)
-            embarked = st.selectbox("Port of Embarkation", ['S', 'Q', 'Q'])
+            embarked = st.selectbox("Port of Embarkation", ['S', 'C', 'Q'])
 
         submitted = st.form_submit_button("Predict Survival", use_container_width=True)
 
