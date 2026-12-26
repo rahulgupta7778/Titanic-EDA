@@ -427,114 +427,389 @@ elif page == "Dataset Explorer":
             "inside your datasets folder."
         )
 
+# ==========================================
+# EDA INSIGHTS
+# ==========================================
+
 elif page == "EDA Insights":
 
-    st.title("📋 Exploratory Data Analysis")
-    
-    st.markdown(
-        "Explore the important observations and patterns "
-        "identified during the Exploratory Data Analysis of the Titanic dataset."
+    # Load dataset
+    eda_df = pd.read_csv(
+        os.path.join(DATA_DIR, "titanic_cleaned_data.csv")
+    )
+
+    # Feature engineering (if not already available)
+    if "FamilySize" not in eda_df.columns:
+        eda_df["FamilySize"] = (
+            eda_df["SibSp"] + eda_df["Parch"] + 1
+        )
+
+    if "IsAlone" not in eda_df.columns:
+        eda_df["IsAlone"] = (
+            eda_df["FamilySize"] == 1
+        ).astype(int)
+
+    # ------------------------------------------
+    # PAGE HEADER
+    # ------------------------------------------
+
+    st.title("Exploratory Data Analysis")
+    st.write(
+        "Explore the patterns, trends, and factors associated "
+        "with passenger survival aboard the Titanic."
     )
 
     st.divider()
 
-    # Dataset Overview
-    st.subheader("📊 Key Dataset Statistics")
+    # ------------------------------------------
+    # KEY PERFORMANCE INDICATORS
+    # ------------------------------------------
+
+    total_passengers = len(eda_df)
+    survivors = (eda_df["Survived"] == 1).sum()
+    non_survivors = (eda_df["Survived"] == 0).sum()
+
+    survival_rate = (
+        survivors / total_passengers * 100
+    )
+
+    st.subheader("Dataset Overview")
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric("Total Passengers", "891")
-    col2.metric("Survived", "342")
-    col3.metric("Did Not Survive", "549")
-    col4.metric("Survival Rate", "38.38%")
+    col1.metric("Total Passengers", f"{total_passengers:,}")
+    col2.metric("Survivors", f"{survivors:,}")
+    col3.metric("Non-Survivors", f"{non_survivors:,}")
+    col4.metric("Survival Rate", f"{survival_rate:.2f}%")
 
     st.divider()
 
-    # EDA Observations
-    st.subheader("🔍 Key EDA Observations")
+    # ------------------------------------------
+    # SURVIVAL ANALYSIS
+    # ------------------------------------------
 
-    with st.expander("1. Gender and Survival", expanded=True):
+    st.subheader("Survival Analysis")
 
-        st.markdown("""
-        - Female passengers had a considerably higher survival rate
-          than male passengers.
-        - Gender emerged as one of the most important variables
-          associated with passenger survival.
-        """)
+    col1, col2 = st.columns(2)
 
-    with st.expander("2. Passenger Class and Survival"):
+    # Survival by Gender
+    with col1:
 
-        st.markdown("""
-        - First-class passengers generally had better survival chances
-          than passengers travelling in second and third class.
-        - Passenger class showed a noticeable relationship with survival.
-        """)
+        gender_df = (
+            eda_df.groupby("Sex")["Survived"]
+            .mean()
+            .reset_index()
+        )
 
-    with st.expander("3. Age Distribution"):
+        gender_df["Survival Rate"] *= 100
 
-        st.markdown("""
-        - Most passengers were concentrated around the 25–30 age range.
-        - Very few passengers were older than 65.
-        - The age distribution showed differences in survival outcomes
-          across age groups.
-        - Older passengers, particularly those in the 50–80 age range,
-          showed more non-survivors in the analysis.
-        """)
+        fig_gender = px.bar(
+            gender_df,
+            x="Sex",
+            y="Survival Rate",
+            color="Sex",
+            text_auto=".1f",
+            title="Survival Rate by Gender",
+            color_discrete_map={
+                "male": "#3498DB",
+                "female": "#E91E63"
+            },
+            labels={
+                "Survival Rate": "Survival Rate (%)"
+            }
+        )
 
-    with st.expander("4. Fare Analysis"):
+        fig_gender.update_layout(
+            template="plotly_white",
+            showlegend=False
+        )
 
-        st.markdown("""
-        - Fare distribution was right-skewed, with most passengers
-          paying fares below 50.
-        - Average fare varied considerably across passenger classes.
-        - First-class passengers paid substantially higher fares
-          than second- and third-class passengers.
-        - Higher fares did not universally guarantee survival.
-        """)
+        st.plotly_chart(
+            fig_gender,
+            use_container_width=True
+        )
 
-    with st.expander("5. Embarkation Port"):
+    # Survival by Passenger Class
+    with col2:
 
-        st.markdown("""
-        - Southampton (S) had the highest number of passengers.
-        - Cherbourg (C) and Queenstown (Q) had fewer passengers.
-        - Survival patterns varied across embarkation ports.
-        """)
+        class_df = (
+            eda_df.groupby("Pclass")["Survived"]
+            .mean()
+            .reset_index()
+        )
 
-    with st.expander("6. Family Size and Travelling Alone"):
+        class_df["Survival Rate"] *= 100
 
-        st.markdown("""
-        - Family size was explored using the SibSp and Parch variables.
-        - The FamilySize feature was created to represent the total
-          number of family members travelling together.
-        - IsAlone was introduced to identify passengers travelling alone.
-        """)
+        fig_class = px.bar(
+            class_df,
+            x="Pclass",
+            y="Survival Rate",
+            color="Pclass",
+            text_auto=".1f",
+            title="Survival Rate by Passenger Class",
+            color_discrete_sequence=px.colors.sequential.Teal,
+            labels={
+                "Pclass": "Passenger Class",
+                "Survival Rate": "Survival Rate (%)"
+            }
+        )
+
+        fig_class.update_layout(
+            template="plotly_white",
+            showlegend=False
+        )
+
+        st.plotly_chart(
+            fig_class,
+            use_container_width=True
+        )
 
     st.divider()
 
-    # Overall EDA Conclusion
-    st.subheader("📝 Overall EDA Conclusion")
+    # ------------------------------------------
+    # AGE AND FARE ANALYSIS
+    # ------------------------------------------
 
-    st.markdown("""
-    The Exploratory Data Analysis revealed several important patterns
-    associated with passenger survival aboard the Titanic.
+    st.subheader("Age & Fare Analysis")
 
-    Gender and passenger class showed particularly noticeable
-    relationships with survival. Age, fare, embarkation port, and
-    family-related features also provided useful insights into
-    passenger characteristics and survival patterns.
+    col1, col2 = st.columns(2)
 
-    These observations helped guide the data preprocessing and
-    feature engineering stages. Features such as FamilySize,
-    IsAlone, and Is_male were created to provide additional
-    information to the machine learning algorithms.
+    # Age Distribution
+    with col1:
 
-    The insights obtained during EDA formed the foundation for
-    subsequent model development, comparison, and evaluation.
-    """)
+        fig_age = px.histogram(
+            eda_df.dropna(subset=["Age"]),
+            x="Age",
+            color="Survived",
+            nbins=30,
+            barmode="overlay",
+            opacity=0.7,
+            title="Age Distribution by Survival",
+            color_discrete_map={
+                0: "#E74C3C",
+                1: "#2ECC71"
+            },
+            labels={
+                "Survived": "Survival Status",
+                "Age": "Passenger Age"
+            }
+        )
 
-    st.info(
-        "EDA observations describe patterns and associations "
-        "in the dataset; they do not establish causal relationships."
+        fig_age.update_layout(
+            template="plotly_white",
+            legend_title_text="Survival"
+        )
+
+        st.plotly_chart(
+            fig_age,
+            use_container_width=True
+        )
+
+    # Fare Distribution
+    with col2:
+
+        fig_fare = px.histogram(
+            eda_df,
+            x="Fare",
+            nbins=40,
+            title="Passenger Fare Distribution",
+            color_discrete_sequence=["#8E44AD"],
+            labels={
+                "Fare": "Ticket Fare"
+            }
+        )
+
+        fig_fare.update_layout(
+            template="plotly_white"
+        )
+
+        st.plotly_chart(
+            fig_fare,
+            use_container_width=True
+        )
+
+    st.divider()
+
+    # ------------------------------------------
+    # EMBARKATION AND FAMILY ANALYSIS
+    # ------------------------------------------
+
+    st.subheader("Embarkation & Family Analysis")
+
+    col1, col2 = st.columns(2)
+
+    # Survival by Embarkation Port
+    with col1:
+
+        embarked_df = (
+            eda_df.dropna(subset=["Embarked"])
+            .groupby("Embarked")["Survived"]
+            .mean()
+            .reset_index()
+        )
+
+        embarked_df["Survival Rate"] *= 100
+
+        fig_embarked = px.bar(
+            embarked_df,
+            x="Embarked",
+            y="Survival Rate",
+            color="Embarked",
+            text_auto=".1f",
+            title="Survival Rate by Embarkation Port",
+            labels={
+                "Embarked": "Embarkation Port",
+                "Survival Rate": "Survival Rate (%)"
+            }
+        )
+
+        fig_embarked.update_layout(
+            template="plotly_white",
+            showlegend=False
+        )
+
+        st.plotly_chart(
+            fig_embarked,
+            use_container_width=True
+        )
+
+    # Survival by Family Size
+    with col2:
+
+        family_df = (
+            eda_df.groupby("FamilySize")["Survived"]
+            .mean()
+            .reset_index()
+        )
+
+        family_df["Survival Rate"] *= 100
+
+        fig_family = px.bar(
+            family_df,
+            x="FamilySize",
+            y="Survival Rate",
+            title="Survival Rate by Family Size",
+            text_auto=".1f",
+            color="Survival Rate",
+            color_continuous_scale="Teal",
+            labels={
+                "FamilySize": "Family Size",
+                "Survival Rate": "Survival Rate (%)"
+            }
+        )
+
+        fig_family.update_layout(
+            template="plotly_white"
+        )
+
+        st.plotly_chart(
+            fig_family,
+            use_container_width=True
+        )
+
+    st.divider()
+
+    # ------------------------------------------
+    # KEY OBSERVATIONS
+    # ------------------------------------------
+
+    st.subheader("Key EDA Observations")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        with st.container(border=True):
+            st.markdown("**1. Gender**")
+            st.write(
+                "Female passengers had significantly higher "
+                "survival rates than male passengers."
+            )
+
+        with st.container(border=True):
+            st.markdown("**2. Passenger Class**")
+            st.write(
+                "First-class passengers generally had better "
+                "survival outcomes than second- and third-class "
+                "passengers."
+            )
+
+        with st.container(border=True):
+            st.markdown("**3. Age**")
+            st.write(
+                "The age distribution was concentrated around "
+                "young adults, particularly between 25 and 30."
+            )
+
+    with col2:
+
+        with st.container(border=True):
+            st.markdown("**4. Fare**")
+            st.write(
+                "Fare distribution was right-skewed, with most "
+                "passengers paying relatively low fares."
+            )
+
+        with st.container(border=True):
+            st.markdown("**5. Embarkation**")
+            st.write(
+                "Survival rates varied across embarkation ports, "
+                "indicating differences in passenger groups."
+            )
+
+        with st.container(border=True):
+            st.markdown("**6. Family Size**")
+            st.write(
+                "FamilySize and IsAlone were engineered to "
+                "represent family relationships and travelling "
+                "alone."
+            )
+
+    st.divider()
+
+    # ------------------------------------------
+    # FINAL EDA CONCLUSION
+    # ------------------------------------------
+
+    st.subheader("Final EDA Conclusion")
+
+    with st.container(border=True):
+
+        st.markdown("### What Did We Discover?")
+
+        st.write(
+            "The Exploratory Data Analysis revealed several "
+            "important patterns associated with passenger survival."
+        )
+
+        st.write(
+            "Gender and passenger class showed particularly "
+            "noticeable differences in survival outcomes. Age, "
+            "fare, embarkation port, and family size also provided "
+            "useful information about passenger characteristics."
+        )
+
+        st.write(
+            "Based on these observations, additional features "
+            "such as FamilySize and IsAlone were created during "
+            "feature engineering to capture family relationships."
+        )
+
+        st.write(
+            "These findings helped guide data preprocessing, "
+            "feature engineering, and the comparison of multiple "
+            "classification algorithms."
+        )
+
+        st.success(
+            "Key Takeaway: EDA provided the foundation for "
+            "understanding the Titanic dataset and developing "
+            "a machine learning model for survival prediction."
+        )
+
+    st.caption(
+        "Note: These observations represent associations in the "
+        "dataset and should not be interpreted as proof of causation."
     )
 
 
