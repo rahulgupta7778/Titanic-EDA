@@ -113,7 +113,7 @@ if page == "Survival Prediction" :
         with col2:
             parch = st.number_input("Parents / Children Aboard", min_value=0, max_value=10, value=0)
             fare = st.number_input("Ticket Fare", min_value=0.0, value=30.0)
-            embarked = st.selectbox("Port of Embarkation", ['S', 'C', 'Q'])
+            embarked = st.selectbox("Port of Embarkation", ['Southampton', 'Cherbourg', ' Queenstown'])
 
         submitted = st.form_submit_button("Predict Survival", use_container_width=True)
 
@@ -124,9 +124,9 @@ if page == "Survival Prediction" :
         is_alone = int(family_size == 1)
         is_male = int(sex == "Male")
 
-        embarked_c = int(embarked == "C")
-        embarked_q = int(embarked == "Q")
-        embarked_s = int(embarked == "S")
+        embarked_c = int(embarked == "Cherbourg")
+        embarked_q = int(embarked == " Queenstown")
+        embarked_s = int(embarked == "Southampton")
 
         passenger_data = pd.DataFrame({
         'Pclass': [pclass],
@@ -137,9 +137,9 @@ if page == "Survival Prediction" :
         'FamilySize': [family_size],
         'IsAlone': [is_alone],
         'Is_male': [is_male],
-        'Embarked_C': [int(embarked == 'C')],
-        'Embarked_Q': [int(embarked == 'Q')],
-        'Embarked_S': [int(embarked == 'S')]
+        'Embarked_C': [int(embarked == 'Cherbourg')],
+        'Embarked_Q': [int(embarked == ' Queenstown')],
+        'Embarked_S': [int(embarked == 'Southampton')]
     })
 
         passenger_data = passenger_data[model.feature_names_in_]
