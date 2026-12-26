@@ -21,6 +21,7 @@ page = st.sidebar.radio(
         "Overview",
         "Survival Prediction",
         "Model Analytics",
+        "EDA Insights",
         "Dataset Explorer",
         "Downloads"
     ]
@@ -35,6 +36,8 @@ st.sidebar.metric("CV Accuracy", "83.15%")
 
 st.sidebar.divider()
 st.sidebar.caption("Titanic Survival Prediction | ML Project")
+
+
 
 if page == "Overview":
 
@@ -424,6 +427,115 @@ elif page == "Dataset Explorer":
             "inside your datasets folder."
         )
 
+elif page == "EDA Insights":
+
+    st.title("📋 Exploratory Data Analysis")
+    
+    st.markdown(
+        "Explore the important observations and patterns "
+        "identified during the Exploratory Data Analysis of the Titanic dataset."
+    )
+
+    st.divider()
+
+    # Dataset Overview
+    st.subheader("📊 Key Dataset Statistics")
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric("Total Passengers", "891")
+    col2.metric("Survived", "342")
+    col3.metric("Did Not Survive", "549")
+    col4.metric("Survival Rate", "38.38%")
+
+    st.divider()
+
+    # EDA Observations
+    st.subheader("🔍 Key EDA Observations")
+
+    with st.expander("1. Gender and Survival", expanded=True):
+
+        st.markdown("""
+        - Female passengers had a considerably higher survival rate
+          than male passengers.
+        - Gender emerged as one of the most important variables
+          associated with passenger survival.
+        """)
+
+    with st.expander("2. Passenger Class and Survival"):
+
+        st.markdown("""
+        - First-class passengers generally had better survival chances
+          than passengers travelling in second and third class.
+        - Passenger class showed a noticeable relationship with survival.
+        """)
+
+    with st.expander("3. Age Distribution"):
+
+        st.markdown("""
+        - Most passengers were concentrated around the 25–30 age range.
+        - Very few passengers were older than 65.
+        - The age distribution showed differences in survival outcomes
+          across age groups.
+        - Older passengers, particularly those in the 50–80 age range,
+          showed more non-survivors in the analysis.
+        """)
+
+    with st.expander("4. Fare Analysis"):
+
+        st.markdown("""
+        - Fare distribution was right-skewed, with most passengers
+          paying fares below 50.
+        - Average fare varied considerably across passenger classes.
+        - First-class passengers paid substantially higher fares
+          than second- and third-class passengers.
+        - Higher fares did not universally guarantee survival.
+        """)
+
+    with st.expander("5. Embarkation Port"):
+
+        st.markdown("""
+        - Southampton (S) had the highest number of passengers.
+        - Cherbourg (C) and Queenstown (Q) had fewer passengers.
+        - Survival patterns varied across embarkation ports.
+        """)
+
+    with st.expander("6. Family Size and Travelling Alone"):
+
+        st.markdown("""
+        - Family size was explored using the SibSp and Parch variables.
+        - The FamilySize feature was created to represent the total
+          number of family members travelling together.
+        - IsAlone was introduced to identify passengers travelling alone.
+        """)
+
+    st.divider()
+
+    # Overall EDA Conclusion
+    st.subheader("📝 Overall EDA Conclusion")
+
+    st.markdown("""
+    The Exploratory Data Analysis revealed several important patterns
+    associated with passenger survival aboard the Titanic.
+
+    Gender and passenger class showed particularly noticeable
+    relationships with survival. Age, fare, embarkation port, and
+    family-related features also provided useful insights into
+    passenger characteristics and survival patterns.
+
+    These observations helped guide the data preprocessing and
+    feature engineering stages. Features such as FamilySize,
+    IsAlone, and Is_male were created to provide additional
+    information to the machine learning algorithms.
+
+    The insights obtained during EDA formed the foundation for
+    subsequent model development, comparison, and evaluation.
+    """)
+
+    st.info(
+        "EDA observations describe patterns and associations "
+        "in the dataset; they do not establish causal relationships."
+    )
 
 
 elif page == "Downloads":
